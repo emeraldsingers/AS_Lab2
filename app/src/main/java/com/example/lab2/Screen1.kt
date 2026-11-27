@@ -1,6 +1,8 @@
 package com.example.lab2
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,9 +24,14 @@ import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,6 +49,7 @@ fun Screen1() {
     val friendNames = listOf("Надія", "Марія", "Кирило", "Евеліна", "Артур")
     val friendPhotos = listOf(R.drawable.friend1, R.drawable.friend2, R.drawable.friend3, R.drawable.friend4, R.drawable.friend5)
     val smallPhotos = listOf(R.drawable.photo1, R.drawable.photo2, R.drawable.photo3, R.drawable.photo4)
+    var menuOpen by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -53,7 +61,24 @@ fun Screen1() {
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Default.Menu, contentDescription = "Menu", modifier = Modifier.size(28.dp))
+            Box {
+                Icon(
+                    Icons.Default.Menu,
+                    contentDescription = "Menu",
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clickable { menuOpen = true }
+                )
+                DropdownMenu(
+                    expanded = menuOpen,
+                    onDismissRequest = { menuOpen = false }
+                ) {
+                    Text("Profile", modifier = Modifier.padding(16.dp, 8.dp))
+                    Text("Messages", modifier = Modifier.padding(16.dp, 8.dp))
+                    Text("Friends", modifier = Modifier.padding(16.dp, 8.dp))
+                    Text("Photos", modifier = Modifier.padding(16.dp, 8.dp))
+                }
+            }
             Spacer(modifier = Modifier.weight(1f))
             Icon(Icons.Default.Search, contentDescription = "Search", modifier = Modifier.size(28.dp))
             Spacer(modifier = Modifier.size(16.dp))
